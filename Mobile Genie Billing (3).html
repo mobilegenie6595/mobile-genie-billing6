@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Genie Billing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<style>
+:root{--bg:#04070e;--sf:#0b1322;--tx:#eaf1ff;--mu:#8da2c4;--ln:#1b2a46;--ac:#2f7bff;--ac-tx:#fff;--am:#5cc8ff;--dg:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -120px,#0c2556,transparent 70%),var(--bg);color:var(--tx);font:15px/1.5 Manrope,"Segoe UI",Roboto,"Noto Sans Tamil",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#02050c 0%,#0a2a6b 100%);border-bottom:1px solid var(--ac);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}.lg{height:44px;max-width:130px;object-fit:contain;border-radius:8px;display:block}.inv .lg{height:56px}
+header b{font-family:Sora,Manrope,"Segoe UI",sans-serif;font-size:21px;font-weight:700;letter-spacing:.3px}header b i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--am);margin-left:5px}
+header small{display:block;opacity:.85}
+nav{display:flex;gap:4px;background:var(--sf);border-bottom:1px solid var(--ln);padding:6px;overflow-x:auto}
+nav button{flex:1;min-width:84px;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;padding:10px 6px;border-radius:8px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--ac);color:var(--ac-tx)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(92,200,255,.08)}
+h2{font-family:Sora,Manrope,"Segoe UI",sans-serif;font-size:17px;font-weight:600;letter-spacing:.2px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;min-height:42px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--ac)}
+.ck{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:14px}
+:focus-visible{outline:3px solid var(--am);outline-offset:1px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.row{display:grid;grid-template-columns:2.2fr 1fr .7fr 1fr 1fr 40px;gap:6px;align-items:center;margin-bottom:6px}
+.amt{text-align:right;font-weight:600}
+.btn{background:linear-gradient(135deg,#3b86ff,#1b4fd6);color:#fff;box-shadow:0 4px 14px rgba(47,123,255,.35);border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;min-height:42px;cursor:pointer}
+.btn.s{background:transparent;color:#7db1ff;border:1px solid var(--ac);box-shadow:none}
+.btn.d{background:transparent;color:var(--dg);border:1px solid var(--dg);box-shadow:none}
+.x{background:none;border:1px solid var(--ln);color:var(--mu);border-radius:8px;min-height:42px;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.sum .t{font-size:18px;font-weight:700;border-top:2px solid var(--tx);margin-top:4px;padding-top:6px}
+.mu{color:var(--mu);font-size:13px}.warn{color:var(--dg);font-size:13px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--dg);color:var(--dg)}.tag.ok{border-color:var(--ac);color:var(--ac)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ac);color:var(--ac-tx);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stats div{background:var(--bg);border-radius:8px;padding:8px 10px}.stats b{display:block;font-size:16px}
+details.card summary{cursor:pointer;font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:10px;margin-bottom:8px}.dot{width:56px;height:56px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer}.dot.on{background:var(--ac);border-color:var(--am)}.btn.s.pb{background:#fff}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;z-index:99}
+.pv{position:fixed;inset:0;background:rgba(0,0,0,.6);overflow:auto;padding:12px;z-index:50;display:none}.pv.on{display:block}
+.pvbar{max-width:800px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap}
+.inv{background:#fff;color:#0b1020;max-width:800px;margin:0 auto;padding:0;font-size:13px;line-height:1.45;font-family:Manrope,"Segoe UI",Roboto,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;border-radius:6px}
+.inv .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 26px;background:linear-gradient(135deg,#03060d 0%,#071a3f 65%,#0d3a8f 100%);color:#fff;border-bottom:4px solid #2f7bff}
+.inv h1{margin:0;font-family:Sora,Manrope,"Segoe UI",sans-serif;font-size:22px;color:#fff;letter-spacing:.3px}
+.inv img.lg{background:#fff;padding:4px;border-radius:8px}
+.inv .bd{padding:18px 26px}.inv .two{display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}
+.inv .box{background:#f1f6ff;border-left:4px solid #2f7bff;padding:8px 12px;margin:8px 0;border-radius:4px}.inv .box b{color:#0b2a66}
+.inv .tw{overflow-x:auto}.inv table{width:100%;border-collapse:collapse;margin:10px 0}
+.inv th{background:#05070d;color:#fff;padding:7px 8px;text-align:left;font-weight:600;border-bottom:2px solid #2f7bff}
+.inv td{border-bottom:1px solid #d5def0;padding:6px 8px}.inv tr:nth-child(even) td{background:#f7f9ff}.inv .r{text-align:right}
+.inv .tot{margin-left:auto;width:min(330px,100%)}.inv .tot div{display:flex;justify-content:space-between;padding:3px 0}
+.inv .tot .gt{background:#05070d;color:#6fb0ff;font-weight:700;font-size:16px;padding:9px 12px;border-radius:6px;margin-top:6px}
+.inv .stamp{display:inline-block;border:2px solid #2f7bff;color:#0b3d91;font-weight:700;padding:2px 10px;border-radius:4px}
+.inv .ft{background:#05070d;color:#cfe0ff;text-align:center;padding:12px 26px;border-top:3px solid #2f7bff;font-size:12px}
+.sy{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--am);color:#cfe8ff;max-width:46%;text-align:right}.sy[data-k=warn]{border-color:#ffb020;color:#ffd58a}.sy:empty{display:none}
+@media (max-width:640px){.row{grid-template-columns:1fr 1fr 1fr}.row>:first-child{grid-column:1/-1}.row .amt{grid-column:span 2}.inv .hd,.inv .bd,.inv .ft{padding-left:14px;padding-right:14px}}
+@media print{@page{size:A4;margin:12mm}body>*:not(.pv){display:none!important}.pv{position:static;background:none;padding:0;overflow:visible;display:block}.pvbar{display:none}.inv{max-width:none;padding:0;border-radius:0}}
+</style></head><body>
+<header><div id="hl"></div><div><b>Mobile Genie<i></i></b><small>Doorstep mobile service billing</small></div><div id="sy" class="sy"></div></header>
+<nav><button data-act="nav" data-v="new">New bill</button><button data-act="nav" data-v="bills">Bills and reports</button><button data-act="nav" data-v="cust">Customers</button><button data-act="nav" data-v="set">Settings</button></nav>
+<main>
+<section class="view" id="v-new">
+<div class="card"><h2 id="ft">New bill</h2><div class="g">
+<div><label>Type</label><select data-f="doc"><option>Invoice</option><option>Estimate</option></select></div>
+<div><label>Number</label><input data-f="no"></div>
+<div><label>Date</label><input type="date" data-f="date"></div></div></div>
+<div class="card"><h2>Customer and device</h2><div class="g">
+<div><label>Phone number</label><input data-f="phone" id="ph" type="tel" inputmode="tel"></div>
+<div><label>Customer name</label><input data-f="name" id="nm" list="cl"></div>
+<div><label>Email (optional)</label><input data-f="email" type="email" inputmode="email"></div>
+<div><label>Brand and model</label><input data-f="brand" placeholder="e.g. Samsung A32"></div>
+<div><label>IMEI (optional)</label><input data-f="imei" inputmode="numeric"></div></div>
+<datalist id="cl"></datalist>
+<div style="margin-top:10px"><label>Problem reported by customer</label><textarea data-f="issue" rows="2"></textarea></div><div style="margin-top:10px"><label>Work done and service description</label><textarea data-f="desc" rows="2"></textarea></div></div>
+<div class="card"><h2>Items received and device condition</h2><div class="g"><div><label>Items given by customer</label><input data-f="given" placeholder="e.g. SIM, memory card, back cover, charger"></div><div><label>Condition at receipt</label><input data-f="cond" placeholder="e.g. Scratches on frame, cracked screen"></div></div></div>
+<div class="card"><h2>Phone lock details</h2><p class="mu" style="margin-top:-4px">Private. Saved with the bill but never printed on the invoice or PDF.</p><div class="g"><div><label>Password or PIN</label><input data-f="pass" autocomplete="off"></div><div><label>Pattern lock</label><div id="pat"></div></div></div></div>
+<div class="card"><h2>Parts, labour and service</h2><div id="items"></div>
+<div class="bar"><button class="btn s" data-act="add" data-t="Part">Add part</button><button class="btn s" data-act="add" data-t="Labour">Add labour</button></div></div>
+<div class="card"><h2>Discount, GST and payment</h2><div class="g">
+<div><label>Discount</label><div style="display:flex;gap:6px"><input data-f="disc" type="number" min="0" step="any" inputmode="decimal"><select data-f="dtype" style="width:80px"><option>₹</option><option>%</option></select></div></div>
+<div><label>Advance paid (₹)</label><input data-f="adv" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label>Payment method</label><select data-f="method"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option></select></div>
+<div id="gstBox"><label class="ck"><input type="checkbox" data-f="gstOn">Charge GST on this bill</label><label style="margin-top:6px">Place of supply</label><select data-f="place"><option value="intra">Tamil Nadu (CGST + SGST)</option><option value="inter">Other state (IGST)</option></select></div></div>
+<label class="ck" style="margin-top:12px"><input type="checkbox" data-f="paid">Full payment received (mark as paid)</label>
+<div class="g" style="margin-top:10px"><div><label>Warranty on (part or work)</label><input data-f="warranty" placeholder="e.g. Screen replacement"></div><div><label>Warranty days</label><input data-f="wdays" type="number" min="0" inputmode="numeric"></div></div><div style="margin-top:10px"><label>Warranty terms and description</label><textarea data-f="wdesc" rows="2" placeholder="e.g. Covers defects in the new part. Not valid for physical or water damage."></textarea></div><div style="margin-top:10px"><label>Customer notes</label><input data-f="notes"></div></div>
+<div class="card sum" id="sum"></div>
+<div class="bar"><button class="btn" data-act="save">Save bill</button><button class="btn s" data-act="pv">Preview and print</button><button class="btn s" data-act="wa">Send on WhatsApp</button><button class="btn d" data-act="fresh">Start new</button></div>
+</section>
+<section class="view" id="v-bills" hidden>
+<div class="card"><input id="bq" placeholder="Search by bill number, name, phone or model"><div class="chips" id="chips"><button data-act="per" data-p="all">All</button><button data-act="per" data-p="today">Today</button><button data-act="per" data-p="week">Last 7 days</button><button data-act="per" data-p="month">This month</button></div><div class="stats" id="rep"></div></div>
+<div id="bl"></div></section>
+<section class="view" id="v-cust" hidden><div class="card"><input id="cq" placeholder="Search customers by name or phone"></div><div id="cu"></div></section>
+<section class="view" id="v-set" hidden>
+<div class="card"><h2>Online storage</h2><p id="sy2" class="mu">Checking...</p><p class="mu">Every bill, customer, warranty and phone lock detail is saved online when you tap Save bill, and appears on any phone or computer where you open this link. Only you and editors you invite can read it.</p></div>
+<div class="card"><h2>Logo</h2><div id="lp" style="margin-bottom:10px"></div><label>Upload your logo (PNG or JPG)</label><input type="file" id="lf" accept="image/*"><div class="bar"><button class="btn d" data-act="rmlogo">Remove logo</button></div><p class="mu">Your logo shows in the header and on every invoice.</p></div>
+<div class="card"><h2>Business details</h2><div class="g">
+<div><label>Business name</label><input data-s="name"></div><div><label>Phone</label><input data-s="phone"></div><div><label>Address or area</label><input data-s="addr"></div></div></div>
+<div class="card"><h2>GST</h2><label class="ck"><input type="checkbox" data-s="gst">Mobile Genie is GST registered</label>
+<div class="g" style="margin-top:10px"><div><label>GSTIN</label><input data-s="gstin"></div><div><label>GST % on spare parts</label><input type="number" data-s="rateP" min="0" step="any"></div><div><label>GST % on labour and service</label><input type="number" data-s="rateL" min="0" step="any"></div></div>
+<p class="mu">No GST is added until you turn this on and enter your own rates.</p></div>
+<div class="card"><h2>Numbering and defaults</h2><div class="g">
+<div><label>Invoice prefix</label><input data-s="prefix"></div><div><label>Next invoice number</label><input type="number" min="1" data-s="next"></div>
+<div><label>Estimate prefix</label><input data-s="estPrefix"></div><div><label>Next estimate number</label><input type="number" min="1" data-s="nextEst"></div></div>
+<div style="margin-top:10px"><label>Default customer note on every bill</label><input data-s="notes"></div></div>
+<div class="card"><h2>Google Sheets export</h2><p class="mu">Get all your bills and customers into Google Sheets or Excel. Open Google Sheets, then paste or import.</p><label class="ck"><input type="checkbox" id="xl">Include phone passwords and patterns</label><div style="margin:10px 0"><label>Your Google Sheet link</label><input data-s="sheetUrl" type="url" placeholder="Paste your Google Sheet link here"></div><div class="bar"><button class="btn" data-act="xo">Copy today’s bills and open Sheet</button><button class="btn s" data-act="xs">Copy all bills</button><button class="btn s" data-act="xo2">Open my Sheet</button></div><div class="bar"><button class="btn s" data-act="xb">Download bills (CSV)</button><button class="btn s" data-act="xc">Download customers (CSV)</button></div><p class="mu">Copy: open a blank Google Sheet, tap cell A1, then paste. CSV: in Google Sheets choose File, Import, Upload.</p></div>
+<div class="card"><h2>Backup and restore</h2><p class="mu">Bills are saved in this browser on this device. Copy the backup and keep it safe (WhatsApp it to yourself). To use another phone, paste it there.</p>
+<label>Your backup</label><textarea id="bk" rows="3" readonly></textarea><div class="bar"><button class="btn s" data-act="dlbk">Download backup file</button><button class="btn s" data-act="copy">Copy backup</button></div>
+<label style="margin-top:12px">Paste a backup to restore</label><textarea id="rs" rows="3"></textarea><div class="bar"><button class="btn d" data-act="restore">Restore backup</button></div></div>
+</section></main>
+<div class="pv" id="pv"><div class="pvbar"><button class="btn" data-act="pdf">Download PDF</button><button class="btn" data-act="spdf">Share PDF</button><button class="btn s pb" data-act="wa2">WhatsApp</button><button class="btn s pb" data-act="mail">Email</button><button class="btn s pb" data-act="xr">Sheet row</button><button class="btn s pb" data-act="print">Print</button><button class="btn s pb" data-act="close">Close</button></div><div class="inv" id="inv"></div></div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toLocaleDateString('en-CA'),fd=s=>s?s.split('-').reverse().join('-'):'',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(4,'0'),clone=o=>JSON.parse(JSON.stringify(o)),KEY='mg_billing_v1';
+let D={settings:{name:'MOBILE GENIE',phone:'7871346595',addr:'Chennai, Tamil Nadu',gst:false,gstin:'',rateP:'',rateL:'',prefix:'MG-',next:1,estPrefix:'EST-',nextEst:1,notes:''},bills:[]},cur,per='all',pvB;
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(D.settings,o.settings);D.bills=o.bills||[]}}catch(e){}
+function cache(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Could not save in this browser. Copy a backup from Settings.')}}
+function persist(){cache();pushSettings()}
+let DB=null,sd=false,sTimer;
+function setSync(t,k){const e=$('#sy');if(e){e.textContent=t;e.dataset.k=k||''}const g=$('#sy2');if(g)g.textContent=t}
+function pushSettings(){if(!DB)return;sd=true;clearTimeout(sTimer);sTimer=setTimeout(()=>{DB.doc('config/main').set(clone(D.settings)).then(()=>{sd=false},()=>{sd=false;setSync('Could not save online. Saved on this device.','warn')})},600)}
+function pushBill(b){if(DB)DB.doc('bills/'+b.id).set(clone(b)).catch(()=>setSync('Could not save online. Saved on this device.','warn'))}
+function dropBill(id){if(DB)DB.doc('bills/'+id).delete().catch(()=>setSync('Could not delete online.','warn'))}
+function refresh(){if(!$('#v-bills').hidden)rBills();const a=document.activeElement;if(!$('#v-cust').hidden&&!(a&&a.closest&&a.closest('#v-cust')&&a.tagName==='INPUT'))rCust();$('#cl').innerHTML=custs().map(c=>`<option value="${esc(c.name)}">`).join('')}
+async function initDb(){let t;try{DB=await(window.claude&&window.claude.use?window.claude.use('db'):null)}catch(e){DB=null}
+if(!DB)return setSync('Saved on this device only','warn');
+setSync('Connecting to online storage...');t=setTimeout(()=>setSync('Online storage not reachable yet. Saved on this device.','warn'),10000);
+const fail=()=>{clearTimeout(t);setSync('Online storage error. Saved on this device.','warn')};
+DB.doc('config/main').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;
+if(s.exists){if(!sd&&!s.metadata.hasPendingWrites){const r=s.data();D.settings=Object.assign({},D.settings,r,{next:Math.max(+D.settings.next||1,+r.next||1),nextEst:Math.max(+D.settings.nextEst||1,+r.nextEst||1)});cache();paintLogo();$('#gstBox').hidden=!D.settings.gst}}else pushSettings()},fail);
+DB.collection('bills').onSnapshot(s=>{if(s.metadata.fromCache)return;clearTimeout(t);const rem={};s.docs.forEach(d=>{rem[d.id]=clone(d.data())});
+let first=false;try{first=!localStorage.getItem(KEY+'_sync')}catch(e){}
+if(first){D.bills.forEach(b=>{if(!rem[b.id]){pushBill(b);rem[b.id]=b}});try{localStorage.setItem(KEY+'_sync','1')}catch(e){}}
+D.bills=Object.values(rem).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));cache();refresh();setSync('Saved online','ok')},fail)}
+function openSheet(){const u=(D.settings.sheetUrl||'').trim();if(/^https:\/\/docs\.google\.com\//.test(u))window.open(u,'_blank','noopener');else toast('Paste your Google Sheet link in Settings first')}
+function copyText(x,ok){try{return navigator.clipboard.writeText(x).then(()=>{toast(ok);return true},()=>{toast('Copy was blocked. Use Download bills (CSV)');return false})}catch(e){toast('Copy was blocked. Use Download bills (CSV)');return Promise.resolve(false)}}
+function sheetText(ids,lock,hdr){const all=rowsBills(lock),out=hdr?[all[0]]:[];D.bills.forEach((b,i)=>{if(ids.includes(b.id))out.push(all[i+1])});return delim(out,'\t')}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+const sug=d=>d==='Estimate'?D.settings.estPrefix+pad(D.settings.nextEst):D.settings.prefix+pad(D.settings.next);
+const blank=(d='Invoice')=>({id:uid(),doc:d,no:sug(d),date:today(),name:'',phone:'',brand:'',imei:'',desc:'',items:[{n:'',q:1,p:'',t:'Part'}],dtype:'₹',disc:'',gstOn:D.settings.gst,place:'intra',adv:'',method:'Cash',paid:false,warranty:'',wdays:'',wdesc:'',email:'',issue:'',pass:'',pat:[],given:'',cond:'',ts:Date.now(),notes:D.settings.notes||''});
+function calc(b){const s=D.settings,R=b.rates||{P:s.rateP,L:s.rateL};let P=0,L=0;
+b.items.forEach(i=>{const a=(+i.q||0)*(+i.p||0);i.t==='Part'?P+=a:L+=a});
+const sub=P+L;let d=+b.disc||0;if(b.dtype==='%')d=sub*d/100;d=Math.min(d,sub);
+const tP=sub?P-d*P/sub:0,tL=sub?L-d*L/sub:0,taxable=tP+tL,gst=!!b.gstOn&&(!!b.rates||s.gst);
+const tax=[];let taxAmt=0;
+if(gst)[['parts',tP,+R.P||0],['labour and service',tL,+R.L||0]].forEach(([n,base,r])=>{if(r>0&&base>0){const a=base*r/100;taxAmt+=a;
+if(b.place==='inter')tax.push({l:`IGST @${r}% on ${n}`,a});else{tax.push({l:`CGST @${r/2}% on ${n}`,a:a/2});tax.push({l:`SGST @${r/2}% on ${n}`,a:a/2})}}});
+const raw=taxable+taxAmt,total=Math.round(raw),paid=b.paid?total:(+b.adv||0);
+return{P,L,sub,d,taxable,gst,tax,taxAmt,round:total-raw,total,paid,bal:total-paid,noRate:gst&&!(+R.P||+R.L)}}
+function fill(){$$('[data-f]').forEach(e=>{const v=cur[e.dataset.f];e.type==='checkbox'?e.checked=!!v:e.value=v==null?'':v});
+pat();$('#gstBox').hidden=!D.settings.gst;$('#ft').textContent=D.bills.some(b=>b.id===cur.id)?'Editing '+cur.no:'New bill';
+if(!cur.items.length)cur.items.push({n:'',q:1,p:'',t:'Part'});items();sum();
+$('#cl').innerHTML=custs().map(c=>`<option value="${esc(c.name)}">`).join('')}
+function items(){$('#items').innerHTML=cur.items.map((it,i)=>`<div class="row" data-r="${i}"><input data-i="${i}" data-k="n" placeholder="Item or service" value="${esc(it.n)}"><select data-i="${i}" data-k="t">${['Part','Labour','Service'].map(t=>`<option${it.t===t?' selected':''}>${t}</option>`).join('')}</select><input data-i="${i}" data-k="q" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.q)}" aria-label="Quantity"><input data-i="${i}" data-k="p" type="number" min="0" step="any" inputmode="decimal" placeholder="Price ₹" value="${esc(it.p)}"><span class="amt"></span><button class="x" data-act="rm" data-i="${i}" aria-label="Remove row">✕</button></div>`).join('');sum()}
+function sum(){cur.items.forEach((it,i)=>{const r=$(`[data-r="${i}"] .amt`);if(r)r.textContent=inr((+it.q||0)*(+it.p||0))});
+const c=calc(cur),ln=(a,b,k='')=>`<div class="${k}"><span>${a}</span><span>${b}</span></div>`;
+$('#sum').innerHTML=(c.P?ln('Spare parts',inr(c.P)):'')+(c.L?ln('Labour and service',inr(c.L)):'')+(c.d?ln('Discount','− '+inr(c.d)):'')+(c.gst?ln('Taxable amount',inr(c.taxable)):'')+c.tax.map(t=>ln(t.l,inr(t.a))).join('')+(Math.abs(c.round)>.001?ln('Round off',inr(c.round)):'')+ln('Grand total',inr(c.total),'t')+(cur.doc==='Estimate'?'':ln(cur.paid?'Received':'Advance paid',inr(c.paid))+ln('Balance due',inr(c.bal)))+(c.noRate?'<p class="warn">GST is on, but no GST rate is set. Enter your rates in Settings.</p>':'')}
+function custs(){const m={};[...D.bills].reverse().forEach(b=>{const k=(b.phone||'').replace(/\D/g,'').slice(-10)||'n:'+(b.name||'').toLowerCase().trim();const c=m[k]||(m[k]={k,bills:[]});c.name=b.name||c.name;c.phone=b.phone||c.phone;c.email=b.email||c.email;c.bills.push(b)});return Object.values(m)}
+function stOf(b,c){return b.doc==='Estimate'?'Estimate':b.paid?'Paid':c.paid>0?'Part paid':'Unpaid'}
+function saveBill(){if(!cur.name.trim()&&!cur.phone.trim())return toast('Enter the customer name or phone number'),false;
+const b=clone(cur);b.items=b.items.filter(i=>i.n||i.p);b.ts=b.ts||Date.now();const s=D.settings;
+if(b.gstOn&&s.gst&&!b.rates)b.rates={P:s.rateP,L:s.rateL};
+if(D.bills.some(x=>x.no===b.no&&x.id!==b.id&&x.doc===b.doc))toast('Note: '+b.no+' is already used on another bill');
+const est=b.doc==='Estimate',pre=est?s.estPrefix:s.prefix,m=b.no.match(/(\d+)$/),k=est?'nextEst':'next';
+if(m&&b.no.startsWith(pre))s[k]=Math.max(+s[k]||1,+m[1]+1);
+const i=D.bills.findIndex(x=>x.id===b.id);i>=0?D.bills[i]=b:D.bills.unshift(b);persist();pushBill(b);cur=clone(b);fill();toast('Saved '+b.no);return true}
+function invHTML(b){const s=D.settings,c=calc(b),est=b.doc==='Estimate',L=(a,v,k='')=>`<div class="${k}"><span>${a}</span><span>${v}</span></div>`;
+const rows=b.items.filter(i=>i.n||i.p).map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.n)}</td><td>${i.t}</td><td class="r">${esc(i.q)}</td><td class="r">${inr(+i.p||0)}</td><td class="r">${inr((+i.q||0)*(+i.p||0))}</td></tr>`).join('');
+const w=b.warranty||+b.wdays||b.wdesc;
+return `<div class="hd"><div style="display:flex;gap:12px;align-items:center">${logoHTML()}<div><h1>${esc(s.name)}</h1><div style="opacity:.85">${esc(s.addr)}<br>Phone: ${esc(s.phone)}${c.gst&&s.gstin?'<br>GSTIN: '+esc(s.gstin):''}</div></div></div><div style="text-align:right"><div style="font-family:Sora,Manrope,sans-serif;font-size:17px;font-weight:700;color:#6fb0ff">${est?'ESTIMATE':c.gst?'TAX INVOICE':'INVOICE'}</div>No: <b>${esc(b.no)}</b><br>Date: ${fd(b.date)}</div></div>
+<div class="bd"><div class="two"><div><b>Bill to</b><br>${esc(b.name)}<br>Phone: ${esc(b.phone)}${b.email?'<br>'+esc(b.email):''}</div><div style="text-align:right"><b>Device</b><br>${esc(b.brand)}${b.imei?'<br>IMEI: '+esc(b.imei):''}</div></div>
+${b.issue?`<div class="box"><b>Problem reported:</b> ${esc(b.issue)}</div>`:''}${b.desc?`<div class="box"><b>Work done:</b> ${esc(b.desc)}</div>`:''}${(b.given||b.cond)?`<div class="box"><b>Received from customer</b>${b.given?'<br>Items: '+esc(b.given):''}${b.cond?'<br>Condition: '+esc(b.cond):''}</div>`:''}
+<div class="tw"><table><tr><th>#</th><th>Description</th><th>Type</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>${rows}</table></div>
+<div class="tot">${c.P?L('Spare parts',inr(c.P)):''}${c.L?L('Labour and service',inr(c.L)):''}${c.d?L('Discount','− '+inr(c.d)):''}${c.gst?L('Taxable amount',inr(c.taxable)):L('GST','Not charged')}${c.tax.map(t=>L(t.l,inr(t.a))).join('')}${Math.abs(c.round)>.001?L('Round off',inr(c.round)):''}${L('Grand total',inr(c.total),'gt')}${est?'':L(b.paid?'Amount received':'Advance paid',inr(c.paid))+L('Balance due',inr(c.bal))}</div>
+<p>${est?'This is an estimate, not a bill. Final charges may change after inspection.':(b.paid?'<span class="stamp">PAID</span> ':'')+'Payment method: '+esc(b.method)}${c.gst?'<br>Place of supply: '+(b.place==='inter'?'Other state (IGST)':'Tamil Nadu (CGST + SGST)'):''}</p>
+${w?`<div class="box"><b>Warranty</b>${b.warranty?'<br>Covers: '+esc(b.warranty):''}${+b.wdays?`<br>Period: ${+b.wdays} days, valid until ${fd(addDays(b.date,+b.wdays))}`:''}${b.wdesc?'<br>Terms: '+esc(b.wdesc):''}</div>`:''}${b.notes?`<div class="box"><b>Notes:</b> ${esc(b.notes)}</div>`:''}</div>
+<div class="ft">Thank you for choosing ${esc(s.name)}. Call ${esc(s.phone)}</div>`}
+function showPv(b){pvB=b;$('#inv').innerHTML=invHTML(b);$('#pv').classList.add('on')}
+function wa(b){const c=calc(b),t=`${b.doc} ${b.no} from ${D.settings.name}\nDate: ${fd(b.date)}\n${b.brand}\nTotal: ${inr(c.total)}`+(b.doc==='Estimate'?'':`\n${b.paid?'Received':'Advance'}: ${inr(c.paid)}\nBalance due: ${inr(c.bal)}`)+`\nThank you. ${D.settings.phone}`;
+const p=(b.phone||'').replace(/\D/g,'').slice(-10);window.open('https://wa.me/'+(p?'91'+p:'')+'?text='+encodeURIComponent(t),'_blank')}
+function inPer(b){const t=today();if(per==='all')return true;if(per==='today')return b.date===t;if(per==='month')return b.date.slice(0,7)===t.slice(0,7);return b.date>=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA')}
+function rBills(){$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===per));const q=$('#bq').value.toLowerCase();
+const list=D.bills.filter(b=>inPer(b)&&`${b.no} ${b.name} ${b.phone} ${b.brand}`.toLowerCase().includes(q));let n=0,bill=0,col=0,due=0,tax=0;
+list.forEach(b=>{if(b.doc==='Estimate')return;const c=calc(b);n++;bill+=c.total;col+=c.paid;due+=c.bal;tax+=c.taxAmt});
+const st=(a,v)=>`<div>${a}<b>${v}</b></div>`;$('#rep').innerHTML=st('Invoices',n)+st('Billed',inr(bill))+st('Collected',inr(col))+st('Pending',inr(due))+(D.settings.gst?st('GST charged',inr(tax)):'');
+$('#bl').innerHTML=list.length?list.map(b=>{const c=calc(b),s=stOf(b,c);return `<div class="card"><div class="top"><b>${esc(b.no)}</b><span class="tag ${s==='Paid'?'ok':''}">${s}</span></div><div>${esc(b.name||'No name')} ${esc(b.phone)}</div><div class="mu">${fd(b.date)} ${esc(b.brand)} Total ${inr(c.total)}${b.doc!=='Estimate'&&!b.paid?' Due '+inr(c.bal):''}</div><div class="bar"><button class="btn s" data-act="view" data-id="${b.id}">View</button><button class="btn s" data-act="edit" data-id="${b.id}">Edit</button>${b.doc==='Estimate'?`<button class="btn s" data-act="conv" data-id="${b.id}">Make invoice</button>`:b.paid?'':`<button class="btn s" data-act="paid" data-id="${b.id}">Mark paid</button>`}<button class="btn d" data-act="del" data-id="${b.id}">Delete</button></div></div>`}).join(''):'<p class="mu">No bills here yet. Create one in New bill.</p>'}
+function rCust(){const q=$('#cq').value.toLowerCase();const l=custs().filter(c=>`${c.name} ${c.phone}`.toLowerCase().includes(q));
+$('#cu').innerHTML=l.length?l.map(c=>{let tot=0,due=0;c.bills.forEach(b=>{if(b.doc!=='Estimate'){const x=calc(b);tot+=x.total;due+=x.bal}});
+return `<details class="card"><summary>${esc(c.name||'No name')} <span class="mu">${esc(c.phone)} / ${c.bills.length} bills / ${inr(tot)}${due?' / Due '+inr(due):''}</span></summary>
+<div class="g" style="margin:10px 0"><div><label>Name</label><input id="cn-${c.k}" value="${esc(c.name)}"></div><div><label>Phone</label><input id="cp-${c.k}" type="tel" value="${esc(c.phone)}"></div><div><label>Email</label><input id="cm-${c.k}" type="email" value="${esc(c.email||'')}"></div></div>
+<div class="bar"><button class="btn" data-act="csave" data-k="${c.k}">Save changes</button><button class="btn s" data-act="cnew" data-k="${c.k}">New bill</button>${c.phone?`<a class="btn s" style="text-decoration:none" href="tel:${esc(c.phone)}">Call</a>`:''}</div>
+${[...c.bills].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>`<div class="top" style="margin-top:8px"><span>${esc(b.no)} <span class="mu">${fd(b.date)} ${esc(b.brand)} ${inr(calc(b).total)}</span>${lockTxt(b)}</span><button class="btn s" data-act="view" data-id="${b.id}">View</button></div>`).join('')}</details>`}).join(''):'<p class="mu">Customers appear here automatically when you save a bill.</p>'}
+const LOGO_SVG='<svg class="lg" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="Mobile Genie logo"><rect width="48" height="48" rx="12" fill="#1d5fd6"/><text x="24" y="31" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">MG</text></svg>';
+function logoHTML(){const l=D.settings.logo;return l?`<img class="lg" src="${l}" alt="Logo">`:LOGO_SVG}
+function paintLogo(){$('#hl').innerHTML=logoHTML();const p=$('#lp');if(p)p.innerHTML=logoHTML()}
+const addDays=(d,n)=>{const t=new Date(d+'T00:00:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('en-CA')};
+const lockTxt=b=>b.pass||(b.pat&&b.pat.length)?`<br><span class="mu">Lock: ${b.pass?'PIN or password '+esc(b.pass):''}${b.pass&&b.pat&&b.pat.length?', ':''}${b.pat&&b.pat.length?'pattern '+b.pat.join('-'):''}</span>`:'';
+function pat(){const s=cur.pat||[];$('#pat').innerHTML=`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>{const i=s.indexOf(n);return `<button type="button" class="dot${i>=0?' on':''}" data-act="dot" data-n="${n}" aria-label="Dot ${n}">${i>=0?i+1:''}</button>`}).join('')}</div><div class="mu">${s.length?'Pattern order: '+s.join(' - '):'Tap the dots in pattern order. Dots are numbered 1 to 9, left to right, top to bottom. Tap the last dot again to undo.'}</div><button type="button" class="btn s" data-act="pclr" style="margin-top:6px">Clear pattern</button>`}
+const fname=b=>(b.no+'-'+(b.name||'customer').replace(/[^\w]+/g,'_')).replace(/_+$/,'')+'.pdf';
+async function makePdf(b){if(!window.html2canvas||!window.jspdf)throw new Error('lib');const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:800px';host.innerHTML=`<div class="inv" style="width:800px;max-width:none">${invHTML(b)}</div>`;document.body.appendChild(host);
+try{await document.fonts.ready;const cv=await html2canvas(host.firstChild,{scale:2,backgroundColor:'#ffffff'}),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,pxH=Math.floor(cv.width*297/210);
+for(let y=0,p=0;y<cv.height;y+=pxH,p++){const h=Math.min(pxH,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,h);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,h*W/cv.width)}
+return pdf.output('blob')}finally{host.remove()}}
+async function dlSave(name,data){try{const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);if(!dl){toast('Saving files is not available here. Use Print, then Save as PDF.');return false}await dl.save({filename:name,data});toast('Saved to your device');return true}catch(e){toast(e&&e.code==='declined'?'Save cancelled':'Could not save the file');return false}}
+async function savePdf(b){toast('Making PDF...');try{await dlSave(fname(b),await makePdf(b))}catch(e){toast('Could not make the PDF here. Use Print, then Save as PDF.')}}
+async function sharePdf(b){toast('Making PDF...');try{const blob=await makePdf(b),f=new File([blob],fname(b),{type:'application/pdf'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:`${b.doc} ${b.no}`,text:`${b.doc} ${b.no} from ${D.settings.name}`});return}catch(e){if(e&&e.name==='AbortError')return}}
+if(await dlSave(fname(b),blob))toast('PDF saved. Attach it in WhatsApp or Gmail.')}catch(e){toast('Could not make the PDF here. Use Print, then Save as PDF.')}}
+function mail(b){const c=calc(b),body=`Dear ${b.name||'customer'},\n\nYour ${b.doc.toLowerCase()} ${b.no} dated ${fd(b.date)}.\nTotal: ${inr(c.total)}`+(b.doc==='Estimate'?'':`\nBalance due: ${inr(c.bal)}`)+`\n\nThank you,\n${D.settings.name}\n${D.settings.phone}`;window.open('mailto:'+encodeURIComponent(b.email||'')+'?subject='+encodeURIComponent(`${b.doc} ${b.no} from ${D.settings.name}`)+'&body='+encodeURIComponent(body),'_blank');toast('Attach the PDF from Download PDF')}
+const cell=v=>{if(typeof v==='number')return Math.round(v*100)/100;v=String(v==null?'':v);return /^[=+\-@]/.test(v)?"'"+v:v};
+const delim=(rows,sep)=>rows.map(r=>r.map(v=>{v=String(cell(v));return /[",\n\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(sep)).join('\r\n');
+function rowsBills(lock){const H=['Number','Type','Date','Customer','Phone','Email','Device','IMEI','Problem','Work done','Items','Parts','Labour','Discount','Taxable','GST','Total','Paid','Balance','Status','Payment method','Warranty','Warranty days','Warranty terms','Notes'];if(lock)H.push('Password','Pattern');
+return [H,...D.bills.map(b=>{const c=calc(b),x=[b.no,b.doc,b.date,b.name,b.phone,b.email,b.brand,b.imei,b.issue,b.desc,b.items.map(i=>`${i.n} x${i.q} @${i.p} (${i.t})`).join('; '),c.P,c.L,c.d,c.taxable,c.taxAmt,c.total,c.paid,c.bal,stOf(b,c),b.method,b.warranty,b.wdays,b.wdesc,b.notes];if(lock)x.push(b.pass,(b.pat||[]).join('-'));return x})]}
+function rowsCust(){return [['Name','Phone','Email','Bills','Total billed','Balance due'],...custs().map(c=>{let t=0,d=0;c.bills.forEach(b=>{if(b.doc!=='Estimate'){const x=calc(b);t+=x.total;d+=x.bal}});return [c.name,c.phone,c.email,c.bills.length,t,d]})]}
+function rSet(){paintLogo();$$('[data-s]').forEach(e=>{const v=D.settings[e.dataset.s];e.type==='checkbox'?e.checked=!!v:e.value=v});$('#bk').value=JSON.stringify(D)}
+function nav(v){$$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));if(v==='new')fill();if(v==='bills')rBills();if(v==='cust')rCust();if(v==='set')rSet();window.scrollTo(0,0)}
+function arm(t,txt,fn){if(t.dataset.armed){fn();return}t.dataset.armed=1;const o=t.textContent;t.textContent=txt;setTimeout(()=>{t.textContent=o;delete t.dataset.armed},3000)}
+const byId=id=>D.bills.find(b=>b.id===id);
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+if(d.f){cur[d.f]=t.type==='checkbox'?t.checked:t.value;if(d.f==='doc'&&!D.bills.some(b=>b.id===cur.id)){cur.no=sug(cur.doc);$('[data-f=no]').value=cur.no}sum()}
+else if(d.i!==undefined&&d.k){cur.items[d.i][d.k]=t.value;sum()}
+else if(d.s){D.settings[d.s]=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;persist();$('#bk').value=JSON.stringify(D)}
+else if(t.id==='bq')rBills();else if(t.id==='cq')rCust()});
+$('#ph').addEventListener('change',()=>{const k=cur.phone.replace(/\D/g,'').slice(-10),c=custs().find(x=>x.k===k);if(c&&!cur.name){cur.name=c.name;$('#nm').value=c.name;if(!cur.email){cur.email=c.email||'';$('[data-f=email]').value=cur.email}}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset,a=d.act;
+if(a==='nav')nav(d.v);
+else if(a==='add'){cur.items.push({n:'',q:1,p:'',t:d.t});items()}
+else if(a==='rm'){cur.items.splice(+d.i,1);if(!cur.items.length)cur.items.push({n:'',q:1,p:'',t:'Part'});items()}
+else if(a==='save')saveBill();
+else if(a==='pv')showPv(cur);
+else if(a==='wa')wa(cur);else if(a==='wa2')wa(pvB);
+else if(a==='fresh'){cur=blank();fill();window.scrollTo(0,0)}
+else if(a==='print')window.print();else if(a==='rmlogo'){D.settings.logo='';persist();paintLogo();toast('Logo removed')}
+else if(a==='close')$('#pv').classList.remove('on');
+else if(a==='per'){per=d.p;rBills()}
+else if(a==='view'){showPv(byId(d.id))}
+else if(a==='edit'){cur=clone(byId(d.id));nav('new')}
+else if(a==='conv'){cur=clone(byId(d.id));cur.id=uid();cur.doc='Invoice';cur.no=sug('Invoice');cur.date=today();nav('new')}
+else if(a==='paid')arm(t,'Confirm payment received',()=>{byId(d.id).paid=true;persist();pushBill(byId(d.id));rBills();toast('Marked as paid')});
+else if(a==='del')arm(t,'Tap again to delete',()=>{D.bills=D.bills.filter(b=>b.id!==d.id);persist();dropBill(d.id);rBills();toast('Deleted')});
+else if(a==='csave'){const c=custs().find(x=>x.k===d.k),n=$('#cn-'+d.k).value,p=$('#cp-'+d.k).value,m=$('#cm-'+d.k).value;c.bills.forEach(b=>{byId(b.id).name=n;byId(b.id).phone=p;byId(b.id).email=m;pushBill(byId(b.id))});persist();rCust();toast('Customer updated on all their bills')}
+else if(a==='cnew'){const c=custs().find(x=>x.k===d.k);cur=blank();cur.name=c.name;cur.phone=c.phone;cur.email=c.email||'';nav('new')}
+else if(a==='xs'){if(!D.bills.length)return toast('No bills to export yet');const x=delim(rowsBills($('#xl').checked),'\t');try{navigator.clipboard.writeText(x).then(()=>toast('Copied. Paste into Google Sheets cell A1'),()=>toast('Copy was blocked. Use Download bills (CSV)'))}catch(err){toast('Copy was blocked. Use Download bills (CSV)')}}
+else if(a==='xb'){if(!D.bills.length)return toast('No bills to export yet');dlSave('mobile-genie-bills-'+today()+'.csv','\ufeff'+delim(rowsBills($('#xl').checked),','))}
+else if(a==='xc'){if(!D.bills.length)return toast('No customers yet');dlSave('mobile-genie-customers-'+today()+'.csv','\ufeff'+delim(rowsCust(),','))}
+else if(a==='xo'){const ids=D.bills.filter(b=>b.date===today()).map(b=>b.id);if(!ids.length)return toast('No bills dated today');copyText(sheetText(ids,false,false),'Copied. Paste into the next empty row').then(ok=>{if(ok)openSheet()})}
+else if(a==='xo2')openSheet();
+else if(a==='xr'){if(!D.bills.some(b=>b.id===pvB.id))return toast('Save the bill first');copyText(sheetText([pvB.id],false,false),'Row copied. Paste into your Sheet').then(ok=>{if(ok)openSheet()})}
+else if(a==='pdf')savePdf(pvB);
+else if(a==='spdf')sharePdf(pvB);
+else if(a==='mail')mail(pvB);
+else if(a==='dlbk')dlSave('mobile-genie-backup-'+today()+'.json',$('#bk').value);
+else if(a==='dot'){const n=+d.n;cur.pat=cur.pat||[];const i=cur.pat.indexOf(n);if(i<0)cur.pat.push(n);else if(i===cur.pat.length-1)cur.pat.pop();pat()}
+else if(a==='pclr'){cur.pat=[];pat()}
+else if(a==='copy'){const x=$('#bk');x.select();try{navigator.clipboard.writeText(x.value).then(()=>toast('Backup copied'),()=>toast('Press and hold to copy the selected text'))}catch(err){toast('Press and hold to copy the selected text')}}
+else if(a==='restore')arm(t,'Tap again to replace all data',()=>{try{const o=JSON.parse($('#rs').value);if(!o.bills||!o.settings)throw 0;D={settings:Object.assign(D.settings,o.settings),bills:o.bills};persist();D.bills.forEach(pushBill);rSet();toast('Backup restored')}catch(err){toast('That is not a valid backup')}})});
+$('#lf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.settings.logo=c.toDataURL('image/png');persist();paintLogo();$('#bk').value=JSON.stringify(D);toast('Logo saved')};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)});
+cur=blank();paintLogo();nav('new');initDb();
+</script></body></html>
